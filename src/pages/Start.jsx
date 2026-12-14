@@ -168,7 +168,7 @@ function StartForm({ plan }) {
           </p>
         </div>
 
-        <form className="sheet" onSubmit={submit} noValidate>
+        <form className="form-sheet" onSubmit={submit} noValidate>
           <div className="field">
             <span className="field__label" id="file-label">
               Your resume

@@ -1,0 +1,7 @@
+.report-error {
+  max-width: 34rem;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-paper);
+}
