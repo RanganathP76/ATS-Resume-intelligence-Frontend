@@ -5,6 +5,8 @@ import ScrollManager from './components/ScrollManager.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Processing from './pages/Processing.jsx'
+import Start from './pages/Start.jsx'
 
 const finalising = 'This page is being finalised and will be published before payments open.'
 
@@ -19,11 +21,13 @@ export default function App() {
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/start/:plan" element={<Start />} />
+          <Route path="/processing/:sessionId" element={<Processing />} />
           <Route
-            path="/start/:plan"
+            path="/report/:reference"
             element={
-              <ComingSoon title="Checkout opens in the next build step">
-                The upload and payment screens are built next. Until then, this page is a placeholder.
+              <ComingSoon title="Your report">
+                The report page is built in the next step. Your link is valid. Keep this address.
               </ComingSoon>
             }
           />
