@@ -10,8 +10,8 @@ import { openRazorpay } from '../lib/razorpay.js'
 import { checkResumeFile, formatSize } from '../lib/resumeFile.js'
 import useDocumentTitle from '../lib/useDocumentTitle.js'
 import { planBySlug } from '../config/plans.js'
-import ComingSoon from './ComingSoon.jsx'
 import NotFound from './NotFound.jsx'
+import PremiumStart from './PremiumStart.jsx'
 import './Start.css'
 
 const emptyForm = {
@@ -29,13 +29,7 @@ export default function Start() {
   useDocumentTitle(plan ? plan.name : 'Page not found')
 
   if (!plan) return <NotFound />
-  if (plan.kind === 'assisted') {
-    return (
-      <ComingSoon title={plan.name}>
-        Sign-in and checkout for this service open in a later build step.
-      </ComingSoon>
-    )
-  }
+  if (plan.kind === 'assisted') return <PremiumStart plan={plan} />
   return <StartForm plan={plan} />
 }
 
