@@ -1,0 +1,134 @@
+.paper {
+  position: relative;
+  max-width: 27rem;
+  margin: 0;
+  justify-self: center;
+  transform: rotate(1.2deg);
+}
+
+.paper__sheet {
+  padding: 1.9rem 1.75rem 1.75rem;
+  background: var(--paper);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-paper);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+:where(.paper__sheet) p {
+  margin: 0;
+}
+
+.paper__name {
+  font: 800 1.45rem / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.paper__title {
+  color: var(--graphite);
+}
+
+.paper__heading {
+  margin-top: 1.2rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--rule);
+  font: 600 0.95rem / 1.2 var(--font-display);
+}
+
+.paper__role {
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+}
+
+.paper__item {
+  margin-bottom: 0.7rem;
+}
+
+.paper__skills {
+  margin-bottom: 0.15rem;
+}
+
+.mark {
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
+  border-radius: 2px;
+  background-image: linear-gradient(var(--highlighter), var(--highlighter));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: sweep 0.7s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    animation: none;
+  }
+}
+
+.paper__note {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+  color: var(--red-pen);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.paper__note svg {
+  flex: none;
+}
+
+.paper__note--good {
+  color: var(--pass);
+}
+
+.paper__stamp {
+  position: absolute;
+  top: -1.2rem;
+  right: -0.9rem;
+  display: grid;
+  place-content: center;
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  transform: rotate(-8deg);
+  box-shadow: 0 10px 22px -10px rgb(15 31 61 / 0.6);
+}
+
+.paper__stamp strong {
+  font: 800 1.9rem / 1 var(--font-display);
+}
+
+.paper__stamp span {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 860px) {
+  .paper {
+    transform: none;
+    margin-top: 1rem;
+  }
+
+  /* Keep the stamp inside the screen edge on phones. */
+  .paper__stamp {
+    top: -1.4rem;
+    right: -0.3rem;
+  }
+}

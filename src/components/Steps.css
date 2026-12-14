@@ -1,0 +1,27 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.steps__item {
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--ink);
+}
+
+.steps__number {
+  display: block;
+  margin-bottom: 0.4rem;
+  font: 800 3rem / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.steps__item p {
+  color: var(--graphite);
+}
+
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}

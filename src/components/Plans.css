@@ -1,0 +1,93 @@
+.plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.plans__instant > ul > li + li {
+  margin-top: 0.5rem;
+}
+
+.plan {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+  padding: 1.6rem 0 1.8rem;
+  border-top: 2px solid var(--ink);
+}
+
+.plan__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.plan__name {
+  margin: 0;
+  font: 800 1.35rem / 1.15 var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.plan__price {
+  margin: 0;
+  font: 800 2rem / 1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.plan__summary {
+  margin: 0.2rem 0 0.8rem;
+  color: var(--graphite);
+}
+
+.plan__points {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.97rem;
+}
+
+.plan__points li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+}
+
+.plan__points svg {
+  margin-top: 0.2rem;
+  color: var(--pass);
+}
+
+.plans__assisted {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius-lg);
+}
+
+.plans__assisted h3 {
+  margin-bottom: 1rem;
+}
+
+.plans__assisted .plan__summary {
+  color: #c9d3e6;
+}
+
+.plans__assisted .plan__points svg {
+  color: var(--highlighter);
+}
+
+.plans__note {
+  margin-bottom: 1.4rem;
+  color: #c9d3e6;
+  font-size: var(--step--1);
+}
+
+@media (max-width: 860px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}
