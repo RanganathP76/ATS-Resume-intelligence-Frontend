@@ -1,0 +1,8 @@
+.coming h1 {
+  font-size: var(--step-3);
+}
+
+.coming p {
+  margin-bottom: 1.5rem;
+  color: var(--graphite);
+}
