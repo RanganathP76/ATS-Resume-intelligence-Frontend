@@ -17,6 +17,7 @@ export default function Footer() {
           <Link to="/privacy">Privacy policy</Link>
           <Link to="/terms">Terms of use</Link>
           <Link to="/refunds">Refund policy</Link>
+          <Link to="/account">Career service sign-in</Link>
           {BRAND.supportEmail && <a href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>}
         </nav>
       </div>

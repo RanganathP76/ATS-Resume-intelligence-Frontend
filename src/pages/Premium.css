@@ -1,0 +1,111 @@
+.premium__step {
+  font-size: var(--step-2);
+}
+
+.premium__who {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  background: var(--desk);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--focus);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.done__box {
+  max-width: 38rem;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-paper);
+}
+
+.done__next {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+  padding-left: 1.3rem;
+  list-style: decimal;
+}
+
+.account {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 54rem;
+}
+
+.account__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.case {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-paper);
+}
+
+.case__status {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: #fff0bd;
+  color: #6b5200;
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.jobs {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.job {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--desk);
+  border-radius: var(--radius-md);
+  border-left: 5px solid var(--rule);
+}
+
+.job--approved {
+  border-left-color: var(--pass);
+}
+
+.job--rejected {
+  border-left-color: var(--red-pen);
+}
+
+.job__title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.job p {
+  margin: 0;
+}
+
+.job__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.done__tick {
+  color: var(--pass);
+  margin-bottom: 0.5rem;
+}
