@@ -1,0 +1,56 @@
+.legal {
+  max-width: 46rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-paper);
+}
+
+.legal h1 {
+  font-size: var(--step-3);
+}
+
+.legal h2 {
+  margin-top: 2rem;
+  font-size: var(--step-1);
+}
+
+.legal p,
+.legal li {
+  max-width: 68ch;
+}
+
+.legal ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal__draft {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1rem;
+  border-left: 5px solid var(--red-pen);
+  background: #fdeeeb;
+  border-radius: var(--radius-md);
+}
+
+.legal table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+.legal th,
+.legal td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--track);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal .table-scroll {
+  overflow-x: auto;
+}
