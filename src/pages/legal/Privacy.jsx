@@ -1,18 +1,23 @@
-import { LEGAL } from '../../config/legal.js'
+import { POLICY } from '../../config/policy.js'
+import { shown, useSettings } from '../../settings/SettingsContext.jsx'
 import LegalPage from './LegalPage.jsx'
 
 export default function Privacy() {
+  const s = useSettings()
+  const businessName = shown(s.businessName, 'Business name')
+  const businessAddress = shown(s.businessAddress, 'Registered business address')
+  const supportEmail = shown(s.supportEmail, 'Support email')
   return (
     <LegalPage title="Privacy policy">
       <p>
-        This policy explains what {LEGAL.businessName} (&quot;we&quot;) does with your information when you use this
+        This policy explains what {businessName} (&quot;we&quot;) does with your information when you use this
         website. We aim to collect only what we need, keep it only as long as we need it, and tell you plainly what happens to
         it.
       </p>
 
       <h2>Who we are</h2>
       <p>
-        {LEGAL.businessName}, {LEGAL.businessAddress}. You can write to us at {LEGAL.supportEmail}.
+        {businessName}, {businessAddress}. You can write to us at {supportEmail}.
       </p>
 
       <h2>What we collect</h2>
@@ -74,11 +79,11 @@ export default function Privacy() {
             </tr>
             <tr>
               <td>Report, and improved resume for Plan 2</td>
-              <td>{LEGAL.reportKeptDays} days, then deleted automatically.</td>
+              <td>{POLICY.reportKeptDays} days, then deleted automatically.</td>
             </tr>
             <tr>
               <td>Unfinished checkout details</td>
-              <td>Up to {LEGAL.checkoutKeptHours} hours, then deleted automatically.</td>
+              <td>Up to {POLICY.checkoutKeptHours} hours, then deleted automatically.</td>
             </tr>
             <tr>
               <td>Order and payment records</td>
@@ -115,7 +120,7 @@ export default function Privacy() {
           <strong>Plan 3:</strong> you can ask us to delete your account, resume and details from your account page. We will
           confirm once it is done. Records we must keep by law are kept for the required time only.
         </li>
-        <li><strong>Plans 1 and 2:</strong> your report is deleted automatically after {LEGAL.reportKeptDays} days. If you want it deleted sooner, write to us with your order number.</li>
+        <li><strong>Plans 1 and 2:</strong> your report is deleted automatically after {POLICY.reportKeptDays} days. If you want it deleted sooner, write to us with your order number.</li>
         <li>You can ask us to show you what we hold about you, to correct it, or to stop sending you tips and offers.</li>
         <li>You can contact our grievance officer below if you are not happy with how we handled your information.</li>
       </ul>
@@ -142,11 +147,11 @@ export default function Privacy() {
 
       <h2>Grievance officer</h2>
       <p>
-        Name: {LEGAL.grievanceName}
+        Name: {shown(s.grievanceName, 'Grievance officer name')}
         <br />
-        Email: {LEGAL.supportEmail}
+        Email: {supportEmail}
         <br />
-        Address: {LEGAL.businessAddress}
+        Address: {businessAddress}
       </p>
     </LegalPage>
   )

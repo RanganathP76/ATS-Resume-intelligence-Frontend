@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-import { BRAND } from '../config/brand.js'
+import { useSettings } from '../settings/SettingsContext.jsx'
 
 export default function useDocumentTitle(title) {
+  const { brandName } = useSettings()
   useEffect(() => {
-    document.title = title ? `${title} | ${BRAND.name}` : BRAND.name
-  }, [title])
+    document.title = title ? `${title} | ${brandName}` : brandName
+  }, [title, brandName])
 }

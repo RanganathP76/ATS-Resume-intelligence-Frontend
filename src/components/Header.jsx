@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BRAND } from '../config/brand.js'
+import { useSettings } from '../settings/SettingsContext.jsx'
 import Button from './Button.jsx'
 import './Header.css'
 
@@ -16,12 +16,13 @@ function Logo() {
 }
 
 export default function Header() {
+  const { brandName } = useSettings()
   return (
     <header className="header">
       <div className="container header__bar">
         <Link className="header__brand" to="/">
           <Logo />
-          <span>{BRAND.name}</span>
+          <span>{brandName}</span>
         </Link>
         <nav className="header__nav" aria-label="Main">
           <Link to={{ pathname: '/', hash: '#how' }}>How it works</Link>

@@ -1,12 +1,17 @@
-import { LEGAL } from '../../config/legal.js'
+import { POLICY } from '../../config/policy.js'
+import { shown, useSettings } from '../../settings/SettingsContext.jsx'
 import LegalPage from './LegalPage.jsx'
 
 export default function Refunds() {
+  const s = useSettings()
+  const businessName = shown(s.businessName, 'Business name')
+  const businessAddress = shown(s.businessAddress, 'Registered business address')
+  const supportEmail = shown(s.supportEmail, 'Support email')
   return (
     <LegalPage title="Refund policy">
       <p>
         We want you to get what you paid for. This page says when you can get your money back. To ask for a refund, write to{' '}
-        {LEGAL.supportEmail} within {LEGAL.refundRequestDays} days of your payment, with your order number.
+        {supportEmail} within {s.refundRequestDays} days of your payment, with your order number.
       </p>
 
       <h2>ATS report, and report with improved resume</h2>
@@ -28,7 +33,7 @@ export default function Refunds() {
       <ul>
         <li>
           You get a full refund if you ask before our team has contacted you, or if we have not contacted you within{' '}
-          {LEGAL.premiumContactWithinWorkingDays} working days of your payment.
+          {s.premiumContactWithinWorkingDays} working days of your payment.
         </li>
         <li>
           Once our team has started work on your case, we cannot refund the fee, because the work has been done. We cannot
@@ -40,7 +45,7 @@ export default function Refunds() {
       <h2>How refunds are paid</h2>
       <p>
         We refund to the same payment method you used. After we approve a refund it usually reaches you in{' '}
-        {LEGAL.refundProcessingDays}, depending on your bank or card provider.
+        {s.refundProcessingDays}, depending on your bank or card provider.
       </p>
 
       <h2>If a payment failed</h2>
@@ -51,7 +56,7 @@ export default function Refunds() {
 
       <h2>Contact</h2>
       <p>
-        {LEGAL.businessName}, {LEGAL.businessAddress}. Email {LEGAL.supportEmail}.
+        {businessName}, {businessAddress}. Email {supportEmail}.
       </p>
     </LegalPage>
   )
