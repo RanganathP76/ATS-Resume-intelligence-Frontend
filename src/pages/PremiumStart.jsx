@@ -8,6 +8,7 @@ import Button from '../components/Button.jsx'
 import GoogleSignIn from '../components/GoogleSignIn.jsx'
 import { formatRupees } from '../lib/format.js'
 import { openRazorpay } from '../lib/razorpay.js'
+import { useSettings } from '../settings/SettingsContext.jsx'
 import { checkResumeFile, formatSize } from '../lib/resumeFile.js'
 import { CHECKOUT_PASS, passStore } from '../lib/session.js'
 import './Start.css'
@@ -29,6 +30,7 @@ const emptyForm = {
 
 export default function PremiumStart({ plan }) {
   const navigate = useNavigate()
+  const { brandName } = useSettings()
   const fileInput = useRef(null)
   const [pass, setPass] = useState(() => passStore.read(CHECKOUT_PASS))
   const [form, setForm] = useState(() => ({ ...emptyForm, name: passStore.read(CHECKOUT_PASS)?.profile?.name || '' }))
@@ -108,7 +110,7 @@ export default function PremiumStart({ plan }) {
       fields = await simulateTestPayment(order.razorpayOrderId, true)
     } else {
       try {
-        fields = await openRazorpay({ pay: order, email: pass.profile?.email, planName: order.planName })
+        fields = await openRazorpay({ pay: order, email: pass.profile?.email, planName: order.planName, brandName })
       } catch (error) {
         if (error.failure?.razorpay_payment_id) await reportPaymentFailure(error.failure).catch(() => {})
         throw error

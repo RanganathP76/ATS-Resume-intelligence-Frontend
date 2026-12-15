@@ -7,6 +7,7 @@ import Button from '../components/Button.jsx'
 import { EXPERIENCE_LEVELS } from '../lib/experience.js'
 import { formatRupees } from '../lib/format.js'
 import { openRazorpay } from '../lib/razorpay.js'
+import { useSettings } from '../settings/SettingsContext.jsx'
 import { checkResumeFile, formatSize } from '../lib/resumeFile.js'
 import useDocumentTitle from '../lib/useDocumentTitle.js'
 import { planBySlug } from '../config/plans.js'
@@ -35,6 +36,7 @@ export default function Start() {
 
 function StartForm({ plan }) {
   const navigate = useNavigate()
+  const { brandName } = useSettings()
   const fileInput = useRef(null)
   const [form, setForm] = useState(emptyForm)
   const [file, setFile] = useState(null)
@@ -95,7 +97,7 @@ function StartForm({ plan }) {
       fields = await simulateTestPayment(order.razorpayOrderId, true)
     } else {
       try {
-        fields = await openRazorpay({ pay: order, email: form.email.trim(), planName: order.planName })
+        fields = await openRazorpay({ pay: order, email: form.email.trim(), planName: order.planName, brandName })
       } catch (error) {
         if (error.failure?.razorpay_payment_id) {
           await reportPaymentFailure(error.failure).catch(() => {})

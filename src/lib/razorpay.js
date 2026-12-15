@@ -20,7 +20,7 @@ export const loadRazorpay = () => {
 }
 
 // Opens the payment window. Resolves with the payment fields on success, rejects on failure or when the person closes it.
-export const openRazorpay = async ({ pay, email, planName }) => {
+export const openRazorpay = async ({ pay, email, planName, brandName }) => {
   const Razorpay = await loadRazorpay()
   return new Promise((resolve, reject) => {
     const checkout = new Razorpay({
@@ -28,7 +28,7 @@ export const openRazorpay = async ({ pay, email, planName }) => {
       order_id: pay.razorpayOrderId,
       amount: pay.amount,
       currency: pay.currency,
-      name: 'ATS Resume Intelligence',
+      name: brandName,
       description: planName,
       prefill: email ? { email } : undefined,
       theme: { color: '#0F1F3D' },

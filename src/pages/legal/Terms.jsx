@@ -1,12 +1,17 @@
 import { Link } from 'react-router-dom'
-import { LEGAL } from '../../config/legal.js'
+import { POLICY } from '../../config/policy.js'
+import { shown, useSettings } from '../../settings/SettingsContext.jsx'
 import LegalPage from './LegalPage.jsx'
 
 export default function Terms() {
+  const s = useSettings()
+  const businessName = shown(s.businessName, 'Business name')
+  const businessAddress = shown(s.businessAddress, 'Registered business address')
+  const supportEmail = shown(s.supportEmail, 'Support email')
   return (
     <LegalPage title="Terms of use">
       <p>
-        These terms are between you and {LEGAL.businessName} (&quot;we&quot;). By paying for or using the service you agree to
+        These terms are between you and {businessName} (&quot;we&quot;). By paying for or using the service you agree to
         them. Please read them with our <Link to="/privacy">privacy policy</Link> and <Link to="/refunds">refund policy</Link>.
       </p>
 
@@ -77,14 +82,14 @@ export default function Terms() {
 
       <h2>Law and disputes</h2>
       <p>
-        These terms follow the laws of India. Courts in {LEGAL.governingCity} can hear disputes, without limiting any right you
+        These terms follow the laws of India. Courts in {shown(s.governingCity, 'City')} can hear disputes, without limiting any right you
         have as a consumer to go to a court or forum that has authority over your case. Please write to us first at{' '}
-        {LEGAL.supportEmail} so we can try to fix the problem.
+        {supportEmail} so we can try to fix the problem.
       </p>
 
       <h2>Contact</h2>
       <p>
-        {LEGAL.businessName}, {LEGAL.businessAddress}. Email {LEGAL.supportEmail}.
+        {businessName}, {businessAddress}. Email {supportEmail}.
       </p>
     </LegalPage>
   )

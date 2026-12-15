@@ -1,5 +1,4 @@
 import axios from 'axios'
-import { BRAND } from '../config/brand.js'
 
 // One error shape for the whole app: an ApiError with a message that is safe to show.
 export class ApiError extends Error {
@@ -11,7 +10,14 @@ export class ApiError extends Error {
   }
 }
 
-const help = BRAND.supportEmail ? ` If it keeps happening, write to ${BRAND.supportEmail}.` : ''
+let supportEmail = ''
+
+// The settings provider calls this once it knows the support email, so error messages can mention it.
+export const setSupportEmail = (email) => {
+  supportEmail = email || ''
+}
+
+const helpText = () => (supportEmail ? ` If it keeps happening, write to ${supportEmail}.` : '')
 
 const toApiError = (error) => {
   if (error.response) {
@@ -21,9 +27,9 @@ const toApiError = (error) => {
     return new ApiError(message, { status: error.response.status, requestId: body?.requestId || null })
   }
   if (error.code === 'ECONNABORTED') {
-    return new ApiError(`This is taking longer than expected. Please try again.${help}`)
+    return new ApiError(`This is taking longer than expected. Please try again.${helpText()}`)
   }
-  return new ApiError(`We could not reach the server. Check your connection and try again.${help}`)
+  return new ApiError(`We could not reach the server. Check your connection and try again.${helpText()}`)
 }
 
 const api = axios.create({
