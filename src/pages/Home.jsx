@@ -40,7 +40,7 @@ export default function Home() {
               </Button>
             </div>
             <p className="hero__fine">
-              Scores are our own assessment of your resume against the job description. They are not an employer&apos;s
+              Scores are our own assessment of your resume against the job description or role you choose. They are not an employer&apos;s
               ATS score and do not predict hiring decisions.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function Home() {
           <ScoreSheet
             title="A sample report, marketing fresher"
             scores={SAMPLE_SCORES}
-            caption="Sample figures for illustration. Your scores depend on your resume and your job description."
+            caption="Sample figures for illustration. Your scores depend on your resume and the job or role you choose."
           />
         </div>
       </section>

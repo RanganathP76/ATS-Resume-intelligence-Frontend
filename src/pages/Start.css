@@ -66,7 +66,7 @@
   color: var(--red-pen);
 }
 
-.form-sheet input:not([type='checkbox']):not([type='file']),
+.form-sheet input:not([type='checkbox']):not([type='radio']):not([type='file']),
 .form-sheet select,
 .form-sheet textarea {
   width: 100%;
@@ -176,4 +176,63 @@
 
 .form-sheet .button {
   width: 100%;
+}
+
+/* Mode switch: two large radio cards. The real inputs stay in the page for keyboards and screen readers. */
+.modes {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.modes__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.mode {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: #fff;
+  cursor: pointer;
+}
+
+.mode--on {
+  border-color: var(--ink);
+  background: var(--highlighter);
+}
+
+.mode:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.mode__title {
+  font-weight: 700;
+}
+
+.mode__hint {
+  font-size: 0.875rem;
+  color: var(--graphite);
+}
+
+.mode--on .mode__hint {
+  color: var(--ink);
+}
+
+@media (max-width: 520px) {
+  .modes__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modes legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
 }

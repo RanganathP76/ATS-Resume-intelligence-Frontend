@@ -315,3 +315,9 @@
     justify-self: start;
   }
 }
+
+.report__basis {
+  margin: 0.25rem 0 0.5rem;
+  max-width: 62ch;
+  font-weight: 600;
+}

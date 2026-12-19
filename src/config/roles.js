@@ -1,0 +1,23 @@
+// Suggestions shown while typing a role. They only help with spelling: any role can be typed.
+export const ROLE_SUGGESTIONS = [
+  'Software Developer (SDE-1)',
+  'Frontend Developer',
+  'Backend Developer',
+  'Full Stack Developer',
+  'Mobile App Developer',
+  'DevOps Engineer',
+  'QA / Test Engineer',
+  'Data Analyst',
+  'Data Scientist',
+  'Business Analyst',
+  'Product Manager',
+  'UI / UX Designer',
+  'Digital Marketing Executive',
+  'Growth Marketing Associate',
+  'Content Writer',
+  'Sales Executive',
+  'Customer Support Executive',
+  'HR Executive',
+  'Operations Executive',
+  'Accountant',
+]

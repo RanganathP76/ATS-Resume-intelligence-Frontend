@@ -1,7 +1,7 @@
 import { Check, Copy, Download } from 'lucide-react'
 import { useState } from 'react'
 import { downloadUrl } from '../api/reports.js'
-import { PRIORITY_TEXT, REQUIREMENT_TYPES, SCORE_LABELS, STATUS_TEXT, band } from '../lib/scoreLabels.js'
+import { PRIORITY_TEXT, REQUIREMENT_TYPES, STATUS_TEXT, band, scoreLabelsFor } from '../lib/scoreLabels.js'
 import Button from './Button.jsx'
 import ScoreSheet from './ScoreSheet.jsx'
 import './ReportView.css'
@@ -163,11 +163,13 @@ function ResumeReview({ review }) {
 // Everything the person reads. It takes the report as data so it can be shown without the network.
 export default function ReportView({ report, reference, token }) {
   const data = report.reportData
-  const scores = SCORE_LABELS.filter(([key]) => typeof report.scores?.[key] === 'number').map(([key, label]) => ({
+  const roleMode = data.job?.analysisMode === 'ROLE_ONLY'
+  const labels = scoreLabelsFor(roleMode)
+  const scores = labels.filter(([key]) => typeof report.scores?.[key] === 'number').map(([key, label]) => ({
     label,
     value: report.scores[key],
   }))
-  const left = SCORE_LABELS.filter(([key]) => report.scores?.[key] == null).map(([, label]) => label)
+  const left = labels.filter(([key]) => report.scores?.[key] == null).map(([, label]) => label)
   const overall = report.scores?.overall
   const expires = formatDate(report.expiresAt)
   const keywords = data.keywordAnalysis
@@ -179,6 +181,11 @@ export default function ReportView({ report, reference, token }) {
           {data.job?.company ? `${data.job.roleTitle} at ${data.job.company}` : data.job?.roleTitle}
         </p>
         <h1>Your ATS report</h1>
+        <p className="report__basis">
+          {roleMode
+            ? `Compared with what employers usually expect for this role${data.job?.focusSkills ? `, with a focus on ${data.job.focusSkills}` : ''}. No job posting was given, so check your resume against the real posting before you apply.`
+            : 'Compared with the job description you gave us.'}
+        </p>
         <p className="muted">
           Report {reference}
           {expires && ` · available until ${expires}`}
@@ -218,7 +225,7 @@ export default function ReportView({ report, reference, token }) {
 
       {data.requirements?.length > 0 && (
         <section className="block" aria-labelledby="requirements">
-          <h2 id="requirements">What the job asks for</h2>
+          <h2 id="requirements">{roleMode ? 'What this role usually asks for' : 'What the job asks for'}</h2>
           <ul className="plain reqs">
             {data.requirements.map((item) => (
               <li key={`${item.type}-${item.requirement}`} className="req">
@@ -243,7 +250,7 @@ export default function ReportView({ report, reference, token }) {
 
       {keywords && keywords.total > 0 && (
         <section className="block" aria-labelledby="keywords">
-          <h2 id="keywords">Keywords from the job description</h2>
+          <h2 id="keywords">{roleMode ? 'Keywords for this role' : 'Keywords from the job description'}</h2>
           <p>
             Your resume uses {keywords.matched.length} of {keywords.total} ({keywords.coveragePercent}%).
           </p>

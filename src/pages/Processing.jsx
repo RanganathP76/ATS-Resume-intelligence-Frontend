@@ -102,7 +102,7 @@ export default function Processing() {
             <h1>Reading your resume</h1>
             <p aria-live="polite">
               {warning ||
-                'Your payment is confirmed. We are matching your resume against the job description. This usually takes under a minute. Please keep this page open.'}
+                'Your payment is confirmed. We are matching your resume against the job or role you chose. This usually takes under a minute. Please keep this page open.'}
             </p>
             {status?.orderReference && <p className="processing__ref">Order number: {status.orderReference}</p>}
             {problem && <p className="muted">Trying again… {problem}</p>}

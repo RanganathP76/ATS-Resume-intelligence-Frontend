@@ -11,11 +11,19 @@ import { useSettings } from '../settings/SettingsContext.jsx'
 import { checkResumeFile, formatSize } from '../lib/resumeFile.js'
 import useDocumentTitle from '../lib/useDocumentTitle.js'
 import { planBySlug } from '../config/plans.js'
+import { ROLE_SUGGESTIONS } from '../config/roles.js'
 import NotFound from './NotFound.jsx'
 import PremiumStart from './PremiumStart.jsx'
 import './Start.css'
 
+const MODES = [
+  { value: 'JOB_DESCRIPTION', label: 'I have a job posting', hint: 'Paste the posting. We match your resume to it.' },
+  { value: 'ROLE_ONLY', label: "I'm aiming for a role", hint: 'No posting yet. We use what employers usually expect.' },
+]
+
 const emptyForm = {
+  analysisMode: 'JOB_DESCRIPTION',
+  focusSkills: '',
   targetRole: '',
   targetCompany: '',
   experienceLevel: '',
@@ -47,10 +55,20 @@ function StartForm({ plan }) {
   const [sessionId, setSessionId] = useState(null) // kept so a failed payment can be retried without uploading again
 
   const busy = phase !== 'idle'
+  const roleMode = form.analysisMode === 'ROLE_ONLY'
   const set = (name) => (event) => {
     const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value
     setForm((current) => ({ ...current, [name]: value }))
     setErrors((current) => ({ ...current, [name]: undefined }))
+  }
+
+  // Typed values are kept when switching, so nothing is lost by changing your mind.
+  // A new mode means a new request, so any earlier saved session is dropped too.
+  const chooseMode = (value) => {
+    if (value === form.analysisMode) return
+    setForm((current) => ({ ...current, analysisMode: value }))
+    setErrors((current) => ({ ...current, jobDescription: undefined, focusSkills: undefined }))
+    setSessionId(null)
   }
 
   const pickFile = (candidate) => {
@@ -67,7 +85,9 @@ function StartForm({ plan }) {
     if (fileProblem) next.file = fileProblem
     if (form.targetRole.trim().length < 2) next.targetRole = 'Enter the job role you are applying for.'
     if (!form.experienceLevel) next.experienceLevel = 'Choose your experience level.'
-    if (form.jobDescription.trim().length < 50) {
+    // The job description is only needed when the customer has a real posting.
+    if (roleMode && form.focusSkills.length > 300) next.focusSkills = 'Keep this under 300 characters.'
+    if (!roleMode && form.jobDescription.trim().length < 50) {
       next.jobDescription = 'Paste the full job description. It needs at least 50 characters.'
     }
     if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email.trim())) next.email = 'This email address looks incomplete.'
@@ -79,10 +99,15 @@ function StartForm({ plan }) {
     const body = new FormData()
     body.append('resume', file)
     body.append('plan', plan.code)
+    body.append('analysisMode', form.analysisMode)
     body.append('targetRole', form.targetRole.trim())
-    if (form.targetCompany.trim()) body.append('targetCompany', form.targetCompany.trim())
     body.append('experienceLevel', form.experienceLevel)
-    body.append('jobDescription', form.jobDescription.trim())
+    if (roleMode) {
+      if (form.focusSkills.trim()) body.append('focusSkills', form.focusSkills.trim())
+    } else {
+      if (form.targetCompany.trim()) body.append('targetCompany', form.targetCompany.trim())
+      body.append('jobDescription', form.jobDescription.trim())
+    }
     if (form.email.trim()) body.append('email', form.email.trim())
     body.append('marketingConsent', String(form.marketingConsent))
     return body
@@ -214,20 +239,57 @@ function StartForm({ plan }) {
             {errors.file && <p className="field__error">{errors.file}</p>}
           </div>
 
+          <fieldset className="field modes">
+            <legend className="field__label">What do you want to check your resume against?</legend>
+            <div className="modes__row">
+              {MODES.map((mode) => (
+                <label key={mode.value} className={`mode${form.analysisMode === mode.value ? ' mode--on' : ''}`}>
+                  <input
+                    className="visually-hidden"
+                    type="radio"
+                    name="analysisMode"
+                    value={mode.value}
+                    checked={form.analysisMode === mode.value}
+                    onChange={() => chooseMode(mode.value)}
+                  />
+                  <span className="mode__title">{mode.label}</span>
+                  <span className="mode__hint">{mode.hint}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
           <div className="field">
             <label className="field__label" htmlFor="targetRole">
-              Job role you are applying for
+              {roleMode ? 'Role you are aiming for' : 'Job role you are applying for'}
             </label>
-            <input id="targetRole" value={form.targetRole} onChange={set('targetRole')} maxLength={150} autoComplete="off" />
+            <input
+              id="targetRole"
+              value={form.targetRole}
+              onChange={set('targetRole')}
+              maxLength={150}
+              autoComplete="off"
+              list={roleMode ? 'role-suggestions' : undefined}
+              placeholder={roleMode ? 'For example: Software Developer (SDE-1)' : undefined}
+            />
+            {roleMode && (
+              <datalist id="role-suggestions">
+                {ROLE_SUGGESTIONS.map((role) => (
+                  <option key={role} value={role} />
+                ))}
+              </datalist>
+            )}
             {errors.targetRole && <p className="field__error">{errors.targetRole}</p>}
           </div>
 
-          <div className="field">
-            <label className="field__label" htmlFor="targetCompany">
-              Company <span className="muted">(optional)</span>
-            </label>
-            <input id="targetCompany" value={form.targetCompany} onChange={set('targetCompany')} maxLength={150} autoComplete="off" />
-          </div>
+          {!roleMode && (
+            <div className="field">
+              <label className="field__label" htmlFor="targetCompany">
+                Company <span className="muted">(optional)</span>
+              </label>
+              <input id="targetCompany" value={form.targetCompany} onChange={set('targetCompany')} maxLength={150} autoComplete="off" />
+            </div>
+          )}
 
           <div className="field">
             <label className="field__label" htmlFor="experienceLevel">
@@ -244,24 +306,45 @@ function StartForm({ plan }) {
             {errors.experienceLevel && <p className="field__error">{errors.experienceLevel}</p>}
           </div>
 
-          <div className="field">
-            <label className="field__label" htmlFor="jobDescription">
-              Job description
-            </label>
-            <textarea
-              id="jobDescription"
-              rows={9}
-              value={form.jobDescription}
-              onChange={set('jobDescription')}
-              maxLength={20000}
-              aria-describedby="jd-help"
-            />
-            <p className="field__help" id="jd-help">
-              Paste the whole posting. The more complete it is, the more accurate the match.
-              {form.jobDescription.length > 0 && ` ${form.jobDescription.trim().length} characters.`}
-            </p>
-            {errors.jobDescription && <p className="field__error">{errors.jobDescription}</p>}
-          </div>
+          {roleMode ? (
+            <div className="field">
+              <label className="field__label" htmlFor="focusSkills">
+                Skills you want to show <span className="muted">(optional)</span>
+              </label>
+              <input
+                id="focusSkills"
+                value={form.focusSkills}
+                onChange={set('focusSkills')}
+                maxLength={300}
+                autoComplete="off"
+                aria-describedby="focus-help"
+              />
+              <p className="field__help" id="focus-help">
+                For example: MERN, Docker, SQL. We compare your resume with what employers usually expect for this role. This is
+                not a real posting, so check your resume against the actual posting before you apply.
+              </p>
+              {errors.focusSkills && <p className="field__error">{errors.focusSkills}</p>}
+            </div>
+          ) : (
+            <div className="field">
+              <label className="field__label" htmlFor="jobDescription">
+                Job description
+              </label>
+              <textarea
+                id="jobDescription"
+                rows={9}
+                value={form.jobDescription}
+                onChange={set('jobDescription')}
+                maxLength={20000}
+                aria-describedby="jd-help"
+              />
+              <p className="field__help" id="jd-help">
+                Paste the whole posting. The more complete it is, the more accurate the match.
+                {form.jobDescription.length > 0 && ` ${form.jobDescription.trim().length} characters.`}
+              </p>
+              {errors.jobDescription && <p className="field__error">{errors.jobDescription}</p>}
+            </div>
+          )}
 
           <div className="field">
             <label className="field__label" htmlFor="email">

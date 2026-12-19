@@ -4,7 +4,7 @@ const ITEMS = [
   {
     question: 'Is this the score a company’s ATS will give me?',
     answer:
-      'No. Companies use different systems, and none of them publish how they score. Our scores are our own assessment of how well your resume matches the job description and how easily software can read it.',
+      'No. Companies use different systems, and none of them publish how they score. Our scores are our own assessment of how well your resume matches the job description (or the typical expectations for a role) and how easily software can read it.',
   },
   {
     question: 'Will this get me a job or an interview?',
