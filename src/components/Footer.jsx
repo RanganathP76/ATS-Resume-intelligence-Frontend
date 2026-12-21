@@ -10,7 +10,7 @@ export default function Footer() {
         <div>
           <p className="footer__name">{brandName}</p>
           <p className="footer__text">
-            Scores are our own assessment of how well a resume fits a job description. They are not an
+            Scores are our own assessment of how well a resume fits a job description or a role. They are not an
             employer&apos;s ATS score, and we cannot promise a job or an interview.
           </p>
           {(supportEmail || supportPhone) && (

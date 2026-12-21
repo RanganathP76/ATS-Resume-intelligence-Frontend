@@ -3,7 +3,7 @@ import './Steps.css'
 const STEPS = [
   {
     title: 'Upload',
-    text: 'Add your resume as a PDF, a Word file or a clear photo, and paste the job description you are aiming for.',
+    text: 'Add your resume as a PDF, a Word file or a clear photo, and then paste the job description you are aiming for, or tell us the role.',
   },
   {
     title: 'Pay',

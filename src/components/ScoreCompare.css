@@ -1,0 +1,66 @@
+.compare {
+  display: grid;
+  gap: 1rem;
+}
+
+.compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare th,
+.compare td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+
+.compare th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+.compare thead th {
+  font-size: var(--step--1);
+  color: var(--graphite);
+  font-weight: 600;
+}
+
+.compare__overall th,
+.compare__overall td {
+  font-weight: 700;
+  font-size: var(--step-1);
+  border-bottom: 2px solid var(--ink);
+}
+
+.compare__change--up {
+  color: var(--pass);
+  font-weight: 600;
+}
+
+.compare__change--down {
+  color: var(--red-pen);
+  font-weight: 600;
+}
+
+.compare__change--same {
+  color: var(--graphite);
+}
+
+.compare__stale {
+  background: var(--highlighter);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+.compare__list {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.compare__note {
+  font-size: var(--step--1);
+  margin: 0;
+}
