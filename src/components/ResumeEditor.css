@@ -1,0 +1,70 @@
+.ed {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ed__section {
+  border: 2px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+.ed__section > summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.ed__body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.25rem 1rem 1rem;
+}
+
+.ed__entry {
+  display: grid;
+  gap: 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.ed__entry legend {
+  font-weight: 600;
+  padding: 0 0.4rem;
+}
+
+.ed__row {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.ed__field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.ed__field label {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.ed__field input,
+.ed__field textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+}
+
+.ed__field textarea {
+  resize: vertical;
+}

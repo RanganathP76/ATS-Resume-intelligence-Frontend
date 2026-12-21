@@ -1,4 +1,4 @@
-import { Check, Copy, Download } from 'lucide-react'
+import { Check, Copy, Download, FilePenLine } from 'lucide-react'
 import { useState } from 'react'
 import { downloadUrl } from '../api/reports.js'
 import { PRIORITY_TEXT, REQUIREMENT_TYPES, STATUS_TEXT, band, scoreLabelsFor } from '../lib/scoreLabels.js'
@@ -49,7 +49,7 @@ function SaveLink() {
   )
 }
 
-function Downloads({ reference, token, improvedResume }) {
+export function Downloads({ reference, token, improvedResume, resumeOnly = false, version = 0 }) {
   const stored = improvedResume?.design || {}
   const [design, setDesign] = useState({
     template: stored.template || 'CLASSIC',
@@ -61,15 +61,17 @@ function Downloads({ reference, token, improvedResume }) {
 
   return (
     <section className="block" aria-labelledby="downloads">
-      <h2 id="downloads">Downloads</h2>
+      <h2 id="downloads">{resumeOnly ? 'Download your resume' : 'Downloads'}</h2>
       <div className="downloads">
-        <div>
-          <h3>Report</h3>
-          <p className="muted">The full report as a PDF.</p>
-          <Button href={downloadUrl(reference, token, 'report.pdf')} variant="quiet" size="sm">
-            <Download aria-hidden="true" size={16} /> Report PDF
-          </Button>
-        </div>
+        {!resumeOnly && (
+          <div>
+            <h3>Report</h3>
+            <p className="muted">The full report as a PDF.</p>
+            <Button href={downloadUrl(reference, token, 'report.pdf')} variant="quiet" size="sm">
+              <Download aria-hidden="true" size={16} /> Report PDF
+            </Button>
+          </div>
+        )}
 
         {improvedResume?.available && (
           <div>
@@ -108,10 +110,10 @@ function Downloads({ reference, token, improvedResume }) {
               </label>
             </div>
             <div className="downloads__buttons">
-              <Button href={downloadUrl(reference, token, 'resume.pdf', design)} variant="primary" size="sm">
+              <Button href={downloadUrl(reference, token, 'resume.pdf', { ...design, v: version })} variant="primary" size="sm">
                 <Download aria-hidden="true" size={16} /> Resume PDF
               </Button>
-              <Button href={downloadUrl(reference, token, 'resume.docx', design)} variant="quiet" size="sm">
+              <Button href={downloadUrl(reference, token, 'resume.docx', { ...design, v: version })} variant="quiet" size="sm">
                 <Download aria-hidden="true" size={16} /> Resume Word file
               </Button>
               <Button variant="quiet" size="sm" onClick={() => setPreview((open) => !open)} aria-expanded={preview}>
@@ -122,7 +124,7 @@ function Downloads({ reference, token, improvedResume }) {
               <iframe
                 className="downloads__preview"
                 title="Preview of your improved resume"
-                src={downloadUrl(reference, token, 'resume.pdf', { ...design, inline: '1' })}
+                src={downloadUrl(reference, token, 'resume.pdf', { ...design, inline: '1', v: version })}
               />
             )}
           </div>
@@ -132,7 +134,7 @@ function Downloads({ reference, token, improvedResume }) {
   )
 }
 
-function ResumeReview({ review }) {
+export function ResumeReview({ review }) {
   if (!review) return null
   const groups = [
     ['What we changed', review.changeNotes],
@@ -155,6 +157,82 @@ function ResumeReview({ review }) {
             </ul>
           </div>
         ))}
+      </div>
+    </section>
+  )
+}
+
+const IMPORTANCE_TITLE = { MUST_HAVE: 'Must have', IMPORTANT: 'Important', NICE_TO_HAVE: 'Nice to have' }
+
+// The heart of the report: what this role needs most, and where the resume stands on each point.
+function RoleNeeds({ needs, roleMode }) {
+  if (!needs?.groups?.some((g) => g.items.length)) return null
+  return (
+    <section className="block" aria-labelledby="needs">
+      <h2 id="needs">{roleMode ? 'What this role needs most' : 'What this job needs most'}</h2>
+      {needs.summary && <p className="assessment">{needs.summary}</p>}
+      {needs.topPriorities?.length > 0 && (
+        <p>
+          <strong>Start here:</strong> {needs.topPriorities.join(', ')}.
+        </p>
+      )}
+      {needs.groups
+        .filter((g) => g.items.length)
+        .map((group) => (
+          <div key={group.key} className="needs__group">
+            <h3>{IMPORTANCE_TITLE[group.key] || group.title}</h3>
+            <ul className="plain reqs">
+              {group.items.map((item) => (
+                <li key={item.requirement} className="req">
+                  <span className={`badge badge--${String(item.status).toLowerCase()}`}>{STATUS_TEXT[item.status] || item.status}</span>
+                  <div>
+                    <strong>{item.requirement}</strong>
+                    {item.evidence && (
+                      <blockquote>
+                        {item.evidence}
+                        {item.location && <cite> {item.location}</cite>}
+                      </blockquote>
+                    )}
+                    <p className="muted req__none">{item.hint}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      {needs.responsibilities?.length > 0 && (
+        <div className="needs__group">
+          <h3>What the work involves</h3>
+          <ul className="plain bullets">
+            {needs.responsibilities.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
+}
+
+// Plan 2: the improved resume is written after the customer answers a few questions.
+function ResumeCta({ guided, reference, token }) {
+  if (!guided?.available) return null
+  const link = `/report/${encodeURIComponent(reference)}/resume#t=${encodeURIComponent(token)}`
+  const ready = guided.stage === 'READY'
+  const building = guided.stage === 'BUILDING'
+  return (
+    <section className="block cta" aria-labelledby="cta">
+      <FilePenLine aria-hidden="true" size={28} />
+      <div>
+        <h2 id="cta">{ready ? 'Your improved resume is ready' : 'Next: build your improved resume'}</h2>
+        <p>
+          {ready
+            ? 'Open it to compare scores, edit any line, and download the PDF or Word file.'
+            : `Answer a few questions about what you have really done. It takes about 5 minutes, and you can skip any question. Your resume uses only the facts you give us. ${guided.questionCount} questions are waiting.`}
+        </p>
+        <Button to={link} variant="primary">
+          {ready ? 'Open my resume' : building ? 'See progress' : 'Answer the questions'}
+        </Button>
       </div>
     </section>
   )
@@ -193,6 +271,8 @@ export default function ReportView({ report, reference, token }) {
         <SaveLink />
       </header>
 
+      <ResumeCta guided={report.guided} reference={reference} token={token} />
+
       <section className="block report__scores" aria-labelledby="scores">
         <h2 id="scores">Scores</h2>
         <div className="report__scoregrid">
@@ -223,7 +303,9 @@ export default function ReportView({ report, reference, token }) {
         </section>
       )}
 
-      {data.requirements?.length > 0 && (
+      <RoleNeeds needs={data.roleNeeds} roleMode={roleMode} />
+
+      {data.requirements?.length > 0 && !data.roleNeeds && (
         <section className="block" aria-labelledby="requirements">
           <h2 id="requirements">{roleMode ? 'What this role usually asks for' : 'What the job asks for'}</h2>
           <ul className="plain reqs">
@@ -344,6 +426,7 @@ export default function ReportView({ report, reference, token }) {
 
       <Downloads reference={reference} token={token} improvedResume={report.improvedResume} />
       <ResumeReview review={report.improvedResume?.review} />
+      {report.improvedResume?.available && <ResumeCta guided={report.guided} reference={reference} token={token} />}
 
       {data.disclaimers?.length > 0 && (
         <section className="block disclaimers" aria-labelledby="notes">

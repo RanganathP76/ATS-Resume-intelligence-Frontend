@@ -11,7 +11,6 @@ import { useSettings } from '../settings/SettingsContext.jsx'
 import { checkResumeFile, formatSize } from '../lib/resumeFile.js'
 import useDocumentTitle from '../lib/useDocumentTitle.js'
 import { planBySlug } from '../config/plans.js'
-import { ROLE_SUGGESTIONS } from '../config/roles.js'
 import NotFound from './NotFound.jsx'
 import PremiumStart from './PremiumStart.jsx'
 import './Start.css'
@@ -184,8 +183,9 @@ function StartForm({ plan }) {
             ))}
           </ul>
           <p className="start__privacy">
-            Your resume is read once and then deleted from our server. The report stays available for 30 days at a private
-            link. Scores are our own assessment, not an employer's ATS score.
+            The file you upload is deleted from our server as soon as your report is made. The report, and for Plan 2 the
+            text we read from your resume, stays at a private link for 30 days and is then deleted. Scores are our own
+            assessment, not an employer's ATS score.
           </p>
         </div>
 
@@ -269,16 +269,9 @@ function StartForm({ plan }) {
               onChange={set('targetRole')}
               maxLength={150}
               autoComplete="off"
-              list={roleMode ? 'role-suggestions' : undefined}
-              placeholder={roleMode ? 'For example: Software Developer (SDE-1)' : undefined}
+              placeholder={roleMode ? 'Any role: Accountant, Staff Nurse, Sales Manager, Software Developer' : undefined}
             />
-            {roleMode && (
-              <datalist id="role-suggestions">
-                {ROLE_SUGGESTIONS.map((role) => (
-                  <option key={role} value={role} />
-                ))}
-              </datalist>
-            )}
+            {roleMode && <p className="field__help">Type any role, in any field. We write what that role usually asks for.</p>}
             {errors.targetRole && <p className="field__error">{errors.targetRole}</p>}
           </div>
 

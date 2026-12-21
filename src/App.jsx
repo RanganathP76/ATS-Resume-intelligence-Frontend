@@ -12,6 +12,7 @@ import Privacy from './pages/legal/Privacy.jsx'
 import Refunds from './pages/legal/Refunds.jsx'
 import Terms from './pages/legal/Terms.jsx'
 import Account from './pages/Account.jsx'
+import GuidedResume from './pages/GuidedResume.jsx'
 import PremiumDone from './pages/PremiumDone.jsx'
 import Processing from './pages/Processing.jsx'
 import Report from './pages/Report.jsx'
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/premium/done/:sessionId" element={<PremiumDone />} />
           <Route path="/account" element={<Account />} />
           <Route path="/report/:reference" element={<Report />} />
+          <Route path="/report/:reference/resume" element={<GuidedResume />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
