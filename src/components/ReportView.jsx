@@ -200,15 +200,41 @@ function RoleNeeds({ needs, roleMode }) {
             </ul>
           </div>
         ))}
-      {needs.responsibilities?.length > 0 && (
+      {[
+        ['What the work involves', needs.responsibilities],
+        ['Experience they expect', needs.experience],
+      ]
+        .filter(([, list]) => list?.length > 0)
+        .map(([title, list]) => (
+          <div key={title} className="needs__group">
+            <h3>{title}</h3>
+            <ul className="plain reqs">
+              {list.map((entry) => (
+                <li key={entry.requirement} className="req">
+                  <span className={`badge badge--${String(entry.status).toLowerCase()}`}>{STATUS_TEXT[entry.status] || entry.status}</span>
+                  <div>
+                    <strong>{entry.requirement}</strong>
+                    {entry.evidence && <blockquote>{entry.evidence}</blockquote>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      {needs.expectations?.length > 0 && (
         <div className="needs__group">
-          <h3>What the work involves</h3>
+          <h3>What employers also look for</h3>
           <ul className="plain bullets">
-            {needs.responsibilities.map((item) => (
-              <li key={item}>{item}</li>
+            {needs.expectations.map((text) => (
+              <li key={text}>{text}</li>
             ))}
           </ul>
         </div>
+      )}
+      {needs.education && (
+        <p className="needs__group">
+          <strong>Education:</strong> {needs.education}
+        </p>
       )}
     </section>
   )
